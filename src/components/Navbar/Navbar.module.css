@@ -1,0 +1,209 @@
+.skipLink {
+  position: fixed;
+  top: -100px;
+  left: var(--gutter);
+  z-index: calc(var(--z-nav) + 10);
+  padding: 0.7rem 1.2rem;
+  border-radius: var(--corner-control);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  text-decoration: none;
+  transition: top var(--t-fast) var(--ease-out);
+}
+
+.skipLink:focus {
+  top: 0.75rem;
+}
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-nav);
+  height: var(--nav-height);
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(210, 210, 215, 0.55);
+  transition: background-color var(--t-base) var(--ease-out), border-color var(--t-base) var(--ease-out);
+}
+
+.headerFrosted {
+  background: rgba(255, 255, 255, 0.9);
+  border-bottom-color: var(--quartz);
+}
+
+.inner {
+  max-width: var(--grid-max);
+  margin: 0 auto;
+  height: 100%;
+  padding: 0 var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.centerGroup {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  text-decoration: none;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.desktopNav {
+  display: none;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.navList {
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+}
+
+.navLink {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 400;
+  text-decoration: none;
+  padding: 0.5rem 0.15rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--ink);
+  opacity: 0.8;
+  transition: opacity var(--t-fast) var(--ease-out);
+}
+
+.navLink:hover {
+  opacity: 1;
+}
+
+.reserveCta {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 0 0.95rem;
+  border-radius: 999px;
+  background: var(--pill-bg-black);
+  color: var(--accent-contrast);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--t-fast) var(--ease-out);
+}
+
+.reserveCta:hover {
+  background: var(--accent);
+}
+
+.mobileControls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.menuButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+}
+
+@media (min-width: 768px) {
+  .inner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+  }
+  .centerGroup {
+    grid-column: 2;
+    justify-self: center;
+  }
+  .desktopNav {
+    display: flex;
+  }
+  .reserveCta {
+    display: inline-flex;
+    grid-column: 3;
+    justify-self: end;
+  }
+  .mobileControls {
+    display: none;
+  }
+}
+
+.drawerBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(24px);
+  padding: 0.5rem var(--gutter) 2.5rem;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.drawerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--nav-height);
+  border-bottom: 1px solid var(--quartz);
+}
+
+.drawerNav {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.drawerLink {
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  text-decoration: none;
+  color: var(--ink);
+  padding: 0.75rem 0;
+  min-height: 48px;
+  border-bottom: 1px solid #ececef;
+}
+
+.drawerReserve {
+  margin-top: 1.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 600;
+  text-decoration: none;
+}

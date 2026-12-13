@@ -1,0 +1,25 @@
+.rail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100dvh;
+  z-index: var(--z-progress);
+  background: rgba(191, 198, 205, 0.25);
+  pointer-events: none;
+}
+
+.thread {
+  width: 100%;
+  height: 100%;
+  transform-origin: top center;
+  background: linear-gradient(
+    to bottom,
+    var(--spectrum-1),
+    var(--spectrum-2),
+    var(--spectrum-3),
+    var(--spectrum-4),
+    var(--spectrum-5)
+  );
+  will-change: transform;
+}

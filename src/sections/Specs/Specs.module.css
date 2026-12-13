@@ -1,0 +1,183 @@
+.section {
+  border-top: 1px solid var(--quartz);
+  padding: var(--section-space) 0;
+}
+
+.container {
+  max-width: var(--grid-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.headerCol {
+  grid-column: 1 / -1;
+}
+
+.searchWrap {
+  position: relative;
+  margin-top: 1.5rem;
+  display: flex;
+  align-items: center;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 1rem;
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.65rem 2.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--quartz);
+  background: var(--surface);
+  font-family: var(--font-display);
+  font-size: max(1rem, var(--step-1));
+  color: var(--ink);
+}
+
+.searchInput::placeholder {
+  color: var(--ink-muted);
+}
+
+.clearBtn {
+  position: absolute;
+  right: 0.35rem;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  color: var(--ink-muted);
+}
+
+.groupsCol {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--quartz);
+}
+
+.details {
+  border-bottom: 1px solid var(--quartz);
+}
+
+.groupHeading {
+  margin: 0;
+}
+
+.summary {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 60px;
+  padding: 1rem 0;
+  cursor: pointer;
+}
+
+.groupTitle {
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  transition: transform var(--t-fast) var(--ease-out);
+}
+
+.summary:hover .groupTitle {
+  transform: translateX(4px);
+}
+
+.chevron {
+  transition: transform var(--t-base) var(--ease-out);
+}
+
+.detailsOpen .chevron {
+  transform: rotate(180deg);
+}
+
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 300ms var(--ease-out),
+    opacity 240ms var(--ease-out);
+}
+
+.detailsOpen .panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.panelInner {
+  overflow: hidden;
+}
+
+.specList {
+  padding-bottom: 1.25rem;
+}
+
+.specRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.25rem;
+  padding: 0.75rem 0.5rem;
+  border-top: 1px solid var(--quartz-soft);
+}
+
+.specRowFocused {
+  background: var(--surface);
+  border-left: 3px solid var(--accent);
+}
+
+.specName {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.specValue {
+  font-family: var(--font-body);
+  font-size: var(--step-2);
+  color: var(--ink-muted);
+}
+
+.mark {
+  background: rgba(25, 195, 214, 0.28);
+  color: var(--ink);
+  padding: 0 0.15em;
+}
+
+.noResults {
+  padding: 2rem 0;
+  color: var(--ink-muted);
+}
+
+@media (min-width: 768px) {
+  .specRow {
+    grid-template-columns: 34% 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .headerCol {
+    grid-column: 1 / 5;
+    position: sticky;
+    top: calc(var(--nav-height) + 1.5rem);
+  }
+  .groupsCol {
+    grid-column: 6 / 13;
+  }
+}

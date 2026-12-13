@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#E6E9EC" />
+  <text x="96" y="130" fill="#20262C" font-family="sans-serif" font-size="28" font-weight="600" letter-spacing="-0.02em">Mirova</text>
+  <text x="96" y="290" fill="#20262C" font-family="sans-serif" font-size="78" font-weight="600" letter-spacing="-0.03em">Every angle,</text>
+  <text x="96" y="376" fill="#20262C" font-family="sans-serif" font-size="78" font-weight="600" letter-spacing="-0.03em">a different color.</text>
+  <text x="96" y="450" fill="#4C5661" font-family="serif" font-size="28">Prism 1 and Prism 1 Max. Reserve from January 21.</text>
+
+  <defs>
+    <linearGradient id="prismDevice" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6C4CF1" />
+      <stop offset="28%" stop-color="#19C3D6" />
+      <stop offset="54%" stop-color="#B7E34A" />
+      <stop offset="78%" stop-color="#FFB23E" />
+      <stop offset="100%" stop-color="#E8458B" />
+    </linearGradient>
+  </defs>
+  <rect x="810" y="74" width="276" height="482" rx="34" fill="url(#prismDevice)" stroke="#20262C" stroke-width="5" />
+  <rect x="836" y="102" width="108" height="108" rx="18" fill="#14181C" />
+  <circle cx="868" cy="134" r="17" fill="#20262C" stroke="#BFC6CD" stroke-width="2" />
+  <circle cx="912" cy="134" r="17" fill="#20262C" stroke="#BFC6CD" stroke-width="2" />
+  <circle cx="868" cy="178" r="17" fill="#20262C" stroke="#BFC6CD" stroke-width="2" />
+</svg>

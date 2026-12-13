@@ -1,0 +1,427 @@
+.section {
+  background: var(--fog);
+  border-top: 1px solid #ececef;
+  padding: var(--section-space) 0;
+}
+
+.container {
+  max-width: var(--grid-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.leftCol {
+  grid-column: 1 / -1;
+}
+
+.subtitle {
+  margin-top: 1rem;
+  color: var(--ink-muted);
+}
+
+.countdownCard {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border-radius: var(--corner-frame);
+  background: var(--surface);
+}
+
+.countdownLabel {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  color: var(--ink-muted);
+  margin-bottom: 0.9rem;
+}
+
+.countdownGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.countCell {
+  display: flex;
+  flex-direction: column;
+}
+
+.countNum {
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.countUnit {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.launchMeta {
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid #e2e2e7;
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+
+.rightCol {
+  grid-column: 1 / -1;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: var(--corner-frame);
+  background: var(--surface);
+}
+
+.configSummary {
+  padding: 1rem 1.15rem;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid #e5e5ea;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.configControls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.miniSelectLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.miniSelect {
+  min-height: 40px;
+  padding: 0.4rem 0.75rem;
+  border-radius: 12px;
+  border: 1px solid var(--quartz);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: max(1rem, var(--step-1));
+}
+
+.configPrice {
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  font-weight: 700;
+}
+
+.honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.label {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 600;
+}
+
+.input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.65rem 1rem;
+  border-radius: var(--corner-field);
+  border: 1px solid var(--quartz);
+  background: #ffffff;
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  transition: border-color var(--t-fast) var(--ease-out);
+}
+
+.input:focus {
+  border-color: var(--accent);
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+.comboboxWrap {
+  position: relative;
+}
+
+.listbox {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 25;
+  max-height: 220px;
+  overflow-y: auto;
+  border: 1px solid var(--quartz);
+  border-radius: var(--corner-field);
+  background: #ffffff;
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.16);
+}
+
+.option {
+  padding: 0.65rem 1rem;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  cursor: pointer;
+}
+
+.optionActive,
+.option:hover {
+  background: var(--surface);
+}
+
+.checkboxRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding: 0.4rem 0;
+  cursor: pointer;
+}
+
+.checkbox {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+}
+
+.checkboxLabel {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  color: var(--ink-muted);
+}
+
+.errorText {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  color: var(--error);
+}
+
+.primarySubmit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0 1.65rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 500;
+  align-self: flex-start;
+  transition: background-color var(--t-fast) var(--ease-out);
+}
+
+.primarySubmit:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.primarySubmit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.ticketWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  animation: ticketAppear 380ms var(--ease-out) both;
+}
+
+@keyframes ticketAppear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fallbackNotice {
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--corner-field);
+  border: 1px solid var(--quartz);
+  background: var(--surface);
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+}
+
+.ticketCard {
+  position: relative;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: var(--corner-frame);
+  background: #141416;
+  color: #ffffff;
+  overflow: hidden;
+  border: 1px solid #2e2e33;
+}
+
+.ticketCard::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.22;
+  background: radial-gradient(
+    circle 260px at var(--foil-x, 50%) var(--foil-y, 50%),
+    rgba(25, 195, 214, 0.5),
+    rgba(232, 69, 139, 0.35) 38%,
+    rgba(108, 76, 241, 0.2) 65%,
+    transparent 85%
+  );
+}
+
+.ticketFoilEdge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 8px;
+  background: linear-gradient(
+    to bottom,
+    var(--spectrum-1),
+    var(--spectrum-2),
+    var(--spectrum-3),
+    var(--spectrum-4),
+    var(--spectrum-5)
+  );
+}
+
+.ticketHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.ticketBrand {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  color: var(--darkroom-muted);
+}
+
+.ticketHeading {
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  font-weight: 600;
+}
+
+.ticketDate {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  color: var(--darkroom-muted);
+}
+
+.ticketNumber {
+  margin: 1.5rem 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.ticketMetaGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid #2d2d32;
+}
+
+@media (min-width: 520px) {
+  .ticketMetaGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ticketTerm {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  color: var(--darkroom-muted);
+}
+
+.ticketDef {
+  margin-top: 0.2rem;
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 600;
+}
+
+.ticketActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.secondaryAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0 1.35rem;
+  border-radius: 999px;
+  border: 1px solid var(--quartz);
+  background: #ffffff;
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 500;
+}
+
+.resetLink {
+  border: 0;
+  background: transparent;
+  min-height: 44px;
+  padding: 0 0.5rem;
+  text-decoration: underline;
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  color: var(--ink-muted);
+}
+
+@media (min-width: 1024px) {
+  .leftCol {
+    grid-column: 1 / 6;
+  }
+  .rightCol {
+    grid-column: 6 / 13;
+  }
+}

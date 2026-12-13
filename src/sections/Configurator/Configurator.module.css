@@ -1,0 +1,228 @@
+.section {
+  background: var(--fog);
+  padding: var(--section-space) 0;
+  border-top: 1px solid #ececef;
+}
+
+.container {
+  max-width: var(--grid-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.stageCol {
+  grid-column: 1 / -1;
+}
+
+.stageBox {
+  position: relative;
+  height: clamp(380px, 54dvh, 560px);
+  border-radius: var(--corner-frame);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.fallbackBadge {
+  position: absolute;
+  bottom: 0.9rem;
+  left: 1rem;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.optionsCol {
+  grid-column: 1 / -1;
+}
+
+.subtitle {
+  margin-top: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.form {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.legend {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.optionList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.finishGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.75rem;
+}
+
+.storageRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0.75rem;
+}
+
+.choiceCard,
+.finishCard,
+.storagePill {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-height: 48px;
+  padding: 1rem 1.15rem;
+  border-radius: 18px;
+  border: 1px solid var(--quartz);
+  background: #ffffff;
+  cursor: pointer;
+  transition:
+    border-color var(--t-fast) var(--ease-out),
+    box-shadow var(--t-fast) var(--ease-out),
+    background-color var(--t-fast) var(--ease-out);
+}
+
+.choiceCard:hover,
+.finishCard:hover,
+.storagePill:hover {
+  border-color: var(--ink-muted);
+}
+
+.choiceCard:has(:focus-visible),
+.finishCard:has(:focus-visible),
+.storagePill:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.choiceSelected {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  background: rgba(0, 113, 227, 0.03);
+}
+
+.radioInput {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  margin-bottom: 0.35rem;
+}
+
+.swatch_spectrum {
+  background: conic-gradient(
+    from 90deg,
+    var(--spectrum-1),
+    var(--spectrum-2),
+    var(--spectrum-3),
+    var(--spectrum-4),
+    var(--spectrum-5),
+    var(--spectrum-1)
+  );
+}
+
+.swatch_slate {
+  background: #272d34;
+}
+
+.swatch_frost {
+  background: #e5eaef;
+}
+
+.choiceTitle {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.choiceMeta {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.summaryBar {
+  margin-top: 2rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 22px;
+  background: var(--surface);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.summaryTitle {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  color: var(--ink-muted);
+}
+
+.summaryPrice {
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.ctaBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 1.45rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color var(--t-fast) var(--ease-out);
+}
+
+.ctaBtn:hover {
+  background: var(--accent-hover);
+}
+
+@media (min-width: 1024px) {
+  .stageCol {
+    grid-column: 1 / 6;
+    position: sticky;
+    top: calc(var(--nav-height) + 1.5rem);
+  }
+  .stageBox {
+    height: clamp(460px, 64dvh, 620px);
+  }
+  .optionsCol {
+    grid-column: 6 / 13;
+  }
+}

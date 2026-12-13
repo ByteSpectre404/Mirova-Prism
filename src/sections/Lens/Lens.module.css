@@ -1,0 +1,260 @@
+.section {
+  background: var(--darkroom);
+  color: #ffffff;
+  padding: var(--section-space) 0;
+}
+
+.container {
+  max-width: var(--grid-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.headerRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  margin-bottom: 2.25rem;
+}
+
+.titleBlock {
+  max-width: 56ch;
+}
+
+.body {
+  margin-top: 1rem;
+  color: var(--darkroom-muted);
+}
+
+.sceneSwitch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.3rem;
+  border-radius: 999px;
+  background: var(--darkroom-surface);
+}
+
+.sceneBtn {
+  min-height: 38px;
+  padding: 0 1rem;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: var(--darkroom-muted);
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+}
+
+.sceneBtnActive {
+  background: #ffffff;
+  color: #000000;
+  font-weight: 600;
+}
+
+.workstation {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  align-items: start;
+}
+
+.viewfinderWrap {
+  grid-column: 1 / -1;
+}
+
+.viewfinder {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--corner-frame);
+  overflow: hidden;
+  border: 1px solid #2c2c30;
+  background: #0d0d0f;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+@media (min-width: 640px) {
+  .viewfinder {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+.zoomLayer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: center center;
+  transition: transform 320ms var(--ease-out);
+}
+
+.layerPrism,
+.layerLegacy {
+  position: absolute;
+  inset: 0;
+}
+
+.sceneSvg {
+  width: 100%;
+  height: 100%;
+}
+
+.hudTop {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.9rem;
+  right: 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(0.72rem, 1.5vw, 0.82rem);
+  color: rgba(255, 255, 255, 0.9);
+  pointer-events: none;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+}
+
+@media (max-width: 559px) {
+  .hudTop > span:nth-child(2) {
+    display: none;
+  }
+}
+
+.divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #ffffff;
+  transform: translateX(-50%);
+  cursor: ew-resize;
+}
+
+.dividerKnob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 34px;
+  height: 34px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #000000;
+}
+
+.dragHint {
+  margin-top: 0.75rem;
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  color: var(--darkroom-muted);
+}
+
+.controlsPanel {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.controlCard {
+  padding: 1.5rem;
+  border-radius: var(--corner-frame);
+  background: var(--darkroom-surface);
+}
+
+.controlHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.controlName {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 600;
+}
+
+.controlReadout {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  color: var(--darkroom-muted);
+}
+
+.dialRow,
+.apertureButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.dialBtn {
+  min-width: 52px;
+  min-height: 42px;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  border: 1px solid #38383d;
+  background: transparent;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+}
+
+.dialBtnActive {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+  font-weight: 600;
+}
+
+.irisRow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.irisSvg {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+}
+
+@media (min-width: 480px) {
+  .irisRow {
+    gap: 1.25rem;
+  }
+  .irisSvg {
+    width: 82px;
+    height: 82px;
+  }
+}
+
+.irisBlade {
+  transition: transform 280ms var(--ease-out);
+}
+
+.irisInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.irisNote {
+  margin-bottom: 0.9rem;
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  color: var(--darkroom-muted);
+}
+
+@media (min-width: 1024px) {
+  .viewfinderWrap {
+    grid-column: 1 / 8;
+  }
+  .controlsPanel {
+    grid-column: 8 / 13;
+  }
+}

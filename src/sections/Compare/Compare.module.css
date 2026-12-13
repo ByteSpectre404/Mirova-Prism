@@ -1,0 +1,139 @@
+.section {
+  background: var(--surface);
+  padding: var(--section-space) 0;
+}
+
+.container {
+  max-width: var(--grid-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.headerRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 2.25rem;
+}
+
+.diffBtn {
+  min-height: 42px;
+  padding: 0 1.25rem;
+  border-radius: 999px;
+  border: 1px solid var(--quartz);
+  background: #ffffff;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 500;
+  transition:
+    background-color var(--t-fast) var(--ease-out),
+    color var(--t-fast) var(--ease-out),
+    border-color var(--t-fast) var(--ease-out);
+}
+
+.diffBtnActive {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.tableCard {
+  background: #ffffff;
+  border-radius: var(--corner-frame);
+  overflow: hidden;
+  padding: 0 0.5rem;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.thead {
+  display: none;
+}
+
+.tr {
+  display: flex;
+  flex-direction: column;
+  padding: 1.15rem 1.25rem;
+  border-top: 1px solid #ececef;
+  gap: 0.45rem;
+}
+
+.tr:first-child {
+  border-top: 0;
+}
+
+.rowLabel {
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.td {
+  font-family: var(--font-body);
+  font-size: var(--step-2);
+  color: var(--ink-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.td::before {
+  content: attr(data-label);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+@media (min-width: 768px) {
+  .thead {
+    display: table-header-group;
+    position: sticky;
+    top: var(--nav-height);
+    background: #ffffff;
+    z-index: 10;
+  }
+
+  .th {
+    text-align: left;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--quartz);
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .tr {
+    display: table-row;
+    padding: 0;
+  }
+
+  .rowLabel,
+  .td {
+    display: table-cell;
+    padding: 1.15rem 1.5rem;
+    vertical-align: top;
+  }
+
+  .rowLabel {
+    width: 26%;
+    font-size: var(--step-1);
+  }
+
+  .td {
+    width: 37%;
+  }
+
+  .td::before {
+    display: none;
+  }
+}

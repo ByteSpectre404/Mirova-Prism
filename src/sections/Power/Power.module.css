@@ -1,0 +1,157 @@
+.section {
+  padding: clamp(2.5rem, 5vw, 4rem) 0 var(--section-space);
+  background: var(--fog);
+}
+
+.container {
+  max-width: var(--grid-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.bentoMain {
+  grid-column: 1 / -1;
+  border-radius: var(--corner-frame);
+  background: var(--surface);
+  padding: clamp(1.75rem, 4vw, 3rem);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: start;
+}
+
+.headerCol {
+  grid-column: 1 / -1;
+}
+
+.body {
+  margin-top: 1.1rem;
+  color: var(--ink-muted);
+}
+
+.chartCol {
+  grid-column: 1 / -1;
+}
+
+.readoutRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.readoutMain {
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.readoutCompare {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  color: var(--ink-muted);
+}
+
+.svgFrame {
+  border-radius: 20px;
+  background: #ffffff;
+  padding: 1rem;
+}
+
+.chartSvg {
+  width: 100%;
+  height: auto;
+}
+
+.scrubberRow {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.scrubberLabel {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 500;
+}
+
+.rangeInput {
+  width: 100%;
+  min-height: 44px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.legend {
+  margin-top: 0.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  color: var(--ink-muted);
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.swatchPrism {
+  width: 18px;
+  height: 3px;
+  background: var(--ink);
+}
+
+.swatchTypical {
+  width: 18px;
+  height: 2px;
+  border-top: 2px dashed #8b949e;
+}
+
+.bentoRow {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.5rem;
+}
+
+.bentoTile {
+  border-radius: var(--corner-frame);
+  background: var(--surface);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.tileMetric {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.tileLabel {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  color: var(--ink-muted);
+}
+
+@media (min-width: 1024px) {
+  .headerCol {
+    grid-column: 1 / 5;
+  }
+  .chartCol {
+    grid-column: 6 / 13;
+  }
+}
